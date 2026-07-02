@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ig-classifier"
+version = "1.0.0"
+description = "Paso 2 inference pipeline: classify institutional-statement candidates (Paso 1 output) with the official Rules-taxonomy, with per-taxon probabilities and flexible output depth"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Felipe Bravo-Pena" }]
+requires-python = ">=3.11"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "pandas>=2.0",
+    # the published model is a joblib pickle created with scikit-learn 1.9
+    "scikit-learn>=1.9,<2.0",
+    "scipy>=1.10",
+    "openpyxl>=3.1",
+    "joblib>=1.3",
+    "huggingface_hub>=0.23",
+]
+
+[project.scripts]
+ig-classifier = "ig_classifier.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+parquet = ["pyarrow>=15.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ig_classifier = ["data/taxonomy/*.md"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
